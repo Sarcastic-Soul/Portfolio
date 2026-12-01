@@ -461,6 +461,7 @@ export const skillCategories = [
 ];
 
 export const hackathonWins = [
+  { prize: "Winner (top 5 of 1,522)", event: "AWS Student Builder Challenge: Build Your Tech Superpower · Nov 2026" },
   { prize: "Winner, AI + Cybersecurity Track", event: "ForgeHacks · Oct 2026" },
   { prize: "Best Use of Tiger Data", event: "Hacktoberfest Open-Source AI Challenge: Touch Grass (DEV) · Oct 2026" },
   { prize: "Best Use of Backboard", event: "Hacktoberfest Open-Source AI Challenge: Side Hustle (DEV) · Oct 2026" },

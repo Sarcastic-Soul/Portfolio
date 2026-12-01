@@ -2,7 +2,7 @@ import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 import { hackathonWins, socialLinks, RESUME_LINK } from "@/lib/data";
 
 const highlights = [
-  { value: String(hackathonWins.length), label: "hackathon wins, across Devpost, DEV and college hackathons" },
+  { value: String(hackathonWins.length), label: "hackathon wins, across AWS, Devpost, DEV and college hackathons" },
   { value: "5", label: "internships, at MayaCardio, Avyukt Labs, Disco, Samsung PRISM and Aparsoft" },
   { value: "600+", label: "DSA problems solved on LeetCode and Codeforces" },
 ];
