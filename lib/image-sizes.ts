@@ -16,8 +16,6 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/previews/cropdoc-home.webp": { width: 480, height: 1067 },
   "/previews/radish-dashboard-sm.webp": { width: 480, height: 360 },
   "/previews/radish-dashboard.webp": { width: 960, height: 720 },
-  "/previews/support-desk-reasoning-sm.webp": { width: 480, height: 360 },
-  "/previews/support-desk-reasoning.webp": { width: 832, height: 624 },
   "/previews/syllabai-sm.webp": { width: 480, height: 288 },
   "/previews/syllabai.webp": { width: 960, height: 574 },
   "/previews/url-shortener-grafana-sm.webp": { width: 480, height: 294 },

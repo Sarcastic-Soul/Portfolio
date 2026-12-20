@@ -40,6 +40,7 @@ type Experience = {
 export const experiences: Experience[] = [
   {
     company: "MayaCardio",
+    website: "https://mayacardio.io/",
     role: "Software Systems Engineer Intern",
     location: "Delhi (On-site)",
     period: "November 2026 – Present",
@@ -102,22 +103,6 @@ export const experiences: Experience[] = [
       "Ran the LLM locally so no data left the machine, and wrote benchmarks to raise retrieval accuracy and cut response time.",
     ],
     tech: ["Multimodal RAG", "ChromaDB", "Local LLM", "Python", "Benchmarking"],
-  },
-];
-
-export const openSourceContributions = [
-  {
-    project: "Activity Frames",
-    repo: "nossa-y/activity-frames",
-    role: "Open Source Contributor",
-    location: "GitHub (Remote)",
-    period: "2026",
-    link: "https://github.com/nossa-y/activity-frames/",
-    bullets: [
-      "Contributed to activity-frames (the engine behind Nocta), which turns local screen activity into structured frames that AI agents can read.",
-      "Worked on the Python and Model Context Protocol (MCP) code that compiles sessions, so agents can replay a workflow and build context without spending tokens.",
-    ],
-    tech: ["Python", "MCP", "SQLite", "React", "TypeScript", "GitHub"],
   },
 ];
 
@@ -267,57 +252,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "support-agent",
-    title: "Agentic Support Desk",
-    category: "AI",
-    year: "2026",
-    tagline: "An AI support agent that knows when to hand off to a human.",
-    description:
-      "Reads a customer's message from web chat, WhatsApp, email or a voice note, checks real order and payment data, and drafts a reply. A verify step checks the draft before it is sent. When confidence is low it escalates, with a summary and timeline ready for the human agent.",
-    summary: "Reads messages from web chat, WhatsApp, email or voice notes, checks real order data, drafts a reply, and hands off to a human when unsure.",
-    highlights: [
-      "One LangGraph state machine behind four channels",
-      "Hybrid retrieval: pgvector plus full-text search in PostgreSQL",
-      "Checkpointed: a human can hand a ticket back and the AI picks up where it stopped",
-      "Runs on a laptop with local embeddings, no paid services needed",
-    ],
-    technologies: ["Python", "FastAPI", "LangGraph", "PostgreSQL (pgvector)", "Redis", "React"],
-    github: "https://github.com/Sarcastic-Soul/agentic-customer-support-ticket-system",
-    featured: true,
-    preview: {
-      kind: "browser",
-      src: `/previews/support-desk-reasoning.webp`,
-      url: "support desk / ticket TCK-0007",
-      alt: "Support desk console showing the AI run for a ticket: payments and logistics agents, and a conflict between them settled by a rule",
-    },
-  },
-  {
-    slug: "foolscap",
-    title: "Foolscap",
-    category: "Systems",
-    year: "2026",
-    tagline: "A Linux PDF toolkit: one Rust core, a CLI and a GTK4 app.",
-    description:
-      "Merge, split, compress and OCR PDFs from the command line or a desktop app. All PDF logic lives in one core crate that never prints or exits, so the CLI and the GUI call exactly the same functions.",
-    highlights: [
-      "Rendering (MuPDF), Office conversion and OCR (Tesseract) behind optional Cargo features",
-      "Debian and Flatpak packaging",
-    ],
-    technologies: ["Rust", "GTK4", "MuPDF", "Tesseract"],
-    github: "https://github.com/Sarcastic-Soul/Foolscap",
-    preview: {
-      kind: "terminal",
-      title: "foolscap",
-      lines: [
-        { kind: "cmd", text: "foolscap merge a.pdf b.pdf -o out.pdf" },
-        { kind: "cmd", text: "foolscap split report.pdf --pages 1-3,7 -o out/" },
-        { kind: "cmd", text: "foolscap compress scan.pdf --level screen -o small.pdf" },
-        { kind: "cmd", text: "foolscap ocr scan.pdf -o searchable.pdf" },
-        { kind: "cmd", text: "foolscap-gui report.pdf" },
-      ],
-    },
-  },
-  {
     slug: "brutshop",
     title: "BrutShop",
     category: "Full Stack",
@@ -382,35 +316,12 @@ export const projects: Project[] = [
       alt: "SyllabAI dashboard with course progress cards",
     },
   },
-  {
-    slug: "guide-weave",
-    title: "Guide Weave",
-    category: "AI",
-    year: "2025",
-    tagline: "Visual how-to guides generated from product manuals.",
-    description:
-      "Built during the Samsung PRISM R&D internship. A multimodal RAG pipeline pulls both text and images from manuals out of ChromaDB, and a locally hosted LLM writes the guide. Custom benchmarks tuned retrieval accuracy and latency.",
-    highlights: [],
-    technologies: ["Python", "Multimodal RAG", "ChromaDB", "Local LLM"],
-    github: "https://github.com/LakraAnshul/Samsung_Prism",
-    preview: {
-      kind: "terminal",
-      title: "guide weave pipeline",
-      lines: [
-        { text: 'query     "how do I reset the router?"' },
-        { text: "retrieve  manual text    → ChromaDB" },
-        { text: "retrieve  manual images  → ChromaDB" },
-        { text: "generate  local LLM" },
-        { kind: "ok", text: "guide     step-by-step, with figures" },
-      ],
-    },
-  },
 ];
 
 export const skillCategories = [
   {
     title: "Languages",
-    skills: ["Java", "TypeScript", "JavaScript", "Python", "SQL", "Rust"],
+    skills: ["Java", "TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
     title: "Backend",
@@ -423,8 +334,6 @@ export const skillCategories = [
       "Express.js",
       "FastAPI",
       "Django REST",
-      "Kafka",
-      "RabbitMQ",
     ],
   },
   {
@@ -444,7 +353,6 @@ export const skillCategories = [
     skills: [
       "Docker",
       "Kubernetes",
-      "Helm",
       "AWS",
       "GCP",
       "Terraform",
@@ -470,22 +378,31 @@ export const hackathonWins = [
   { prize: "3rd Place", event: "E-Cell Hackathon · Feb 2025" },
 ];
 
-export const achievements = [
+export const codingProfiles = [
+  { label: "LeetCode", href: "https://leetcode.com/u/Anish_Kumar_/" },
+  { label: "Codeforces", href: "https://codeforces.com/profile/Sarcastic-Soul" },
+];
+
+type Achievement = {
+  metric: string;
+  title: string;
+  description: string;
+  // Profile links shown under this item.
+  links?: { label: string; href: string }[];
+};
+
+export const achievements: Achievement[] = [
   {
     metric: "600+",
     title: "DSA problems solved",
     description: "Across LeetCode and Codeforces, with a Codeforces peak rating above 1300.",
+    links: codingProfiles,
   },
   {
     metric: "200+",
     title: "Coding Club core member",
     description: "Ran a 3-day coding fest with 13 events and over 200 active participants.",
   },
-];
-
-export const codingProfiles = [
-  { label: "LeetCode", href: "https://leetcode.com/u/Anish_Kumar_/" },
-  { label: "Codeforces", href: "https://codeforces.com/profile/Sarcastic-Soul" },
 ];
 
 export const certifications = [

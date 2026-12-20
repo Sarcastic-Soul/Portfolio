@@ -1,5 +1,5 @@
 import { CodeIcon, SealCheckIcon, TrophyIcon } from "@phosphor-icons/react/ssr";
-import { achievements, certifications, codingProfiles, hackathonWins } from "@/lib/data";
+import { achievements, certifications, hackathonWins } from "@/lib/data";
 import { Section, textLink } from "@/components/sections/section";
 import { sizeOf } from "@/lib/image-sizes";
 
@@ -29,19 +29,20 @@ export function Achievements() {
             <div>
               <h3 className="font-semibold text-foreground">{item.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              {item.links && (
+                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                  {item.links.map((link) => (
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className={textLink}>
+                      <CodeIcon className="h-4 w-4 text-brand" />
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </li>
         ))}
       </ul>
-
-      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 pl-[5.5rem]">
-        {codingProfiles.map((profile) => (
-          <a key={profile.label} href={profile.href} target="_blank" rel="noopener noreferrer" className={textLink}>
-            <CodeIcon className="h-4 w-4 text-brand" />
-            {profile.label}
-          </a>
-        ))}
-      </div>
 
       <h3 className="mb-3 mt-12 text-lg font-semibold text-foreground">Certifications</h3>
       <ul className="divide-y divide-border/70 border-t border-border/70">

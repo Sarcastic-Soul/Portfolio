@@ -1,4 +1,4 @@
-import { experiences, openSourceContributions } from "@/lib/data";
+import { experiences } from "@/lib/data";
 import { Section, TechLine } from "@/components/sections/section";
 
 type Entry = {
@@ -26,16 +26,6 @@ const entries: Entry[] = [
     tech: exp.tech,
     certificate: exp.certificate,
     image: exp.certificateImage,
-  })),
-  ...openSourceContributions.map((os) => ({
-    key: os.project,
-    role: os.role,
-    org: os.project,
-    orgUrl: os.link,
-    period: os.period,
-    location: os.location,
-    bullets: os.bullets,
-    tech: os.tech,
   })),
 ];
 
