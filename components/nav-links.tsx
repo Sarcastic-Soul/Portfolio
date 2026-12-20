@@ -6,7 +6,7 @@ import { navItems } from "@/lib/data";
 // Highlights the link for the section currently in view. A section counts as
 // current once its top passes a third of the way down the screen.
 // "bar" is the phone version: a row under the header, since the inline links
-// only fit from md up.
+// only fit from lg up.
 export function NavLinks({ variant = "inline" }: { variant?: "inline" | "bar" }) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -46,8 +46,8 @@ export function NavLinks({ variant = "inline" }: { variant?: "inline" | "bar" })
     <ul
       className={
         variant === "bar"
-          ? "mx-auto flex h-10 max-w-5xl items-stretch justify-between gap-3 overflow-x-auto text-[13px] whitespace-nowrap border-t border-border/70 px-4 sm:px-6 md:hidden"
-          : "hidden h-14 items-stretch gap-5 text-sm md:flex"
+          ? "mx-auto flex h-10 max-w-5xl items-stretch justify-between gap-2.5 overflow-x-auto text-xs whitespace-nowrap border-t border-border/70 px-4 sm:px-6 lg:hidden"
+          : "hidden h-14 items-stretch gap-5 text-sm lg:flex"
       }
     >
       {navItems.map((item) => {

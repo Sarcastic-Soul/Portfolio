@@ -10,6 +10,7 @@ export const navItems = [
   { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
   { name: "Achievements", href: "#achievements" },
+  { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 

@@ -49,10 +49,10 @@ export default function Home() {
       />
       <Hero />
       <Experience />
-      <Education />
       <Projects />
       <Skills />
       <Achievements />
+      <Education />
       <Contact />
     </>
   );

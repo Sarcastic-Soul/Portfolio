@@ -36,10 +36,6 @@ export function GET() {
       `- Tech: ${e.tech.join(", ")}`,
       "",
     ]),
-    "## Education",
-    "",
-    `- ${education.degree}, ${education.school} (${education.location}). ${education.status}. ${education.graduation}. CGPA ${education.cgpa}.`,
-    "",
     "## Projects",
     "",
     ...projects.flatMap((p) => [
@@ -60,6 +56,10 @@ export function GET() {
     ...hackathonWins.map((w) => `- Hackathon win: ${w.prize}, ${w.event}${w.project ? ` (project: ${w.project})` : ""}`),
     ...achievements.map((a) => `- ${a.title}: ${a.description}`),
     ...certifications.map((c) => `- Certification: ${c.title} (${c.issuer})`),
+    "",
+    "## Education",
+    "",
+    `- ${education.degree}, ${education.school} (${education.location}). ${education.status}. ${education.graduation}. CGPA ${education.cgpa}.`,
     "",
   ];
 

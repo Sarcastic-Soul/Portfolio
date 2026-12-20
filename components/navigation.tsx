@@ -28,7 +28,7 @@ export function Navigation() {
           <ThemeToggle />
         </div>
       </nav>
-      <nav aria-label="Sections" className="md:hidden">
+      <nav aria-label="Sections" className="lg:hidden">
         <NavLinks variant="bar" />
       </nav>
     </header>
