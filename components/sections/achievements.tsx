@@ -1,4 +1,4 @@
-import { CodeIcon, SealCheckIcon, TrophyIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, CodeIcon, SealCheckIcon, TrophyIcon } from "@phosphor-icons/react/ssr";
 import { achievements, certifications, hackathonWins } from "@/lib/data";
 import { Section, textLink } from "@/components/sections/section";
 import { sizeOf } from "@/lib/image-sizes";
@@ -17,6 +17,12 @@ export function Achievements() {
             <div>
               <p className="font-semibold text-foreground">{win.prize}</p>
               <p className="text-sm text-muted-foreground">{win.event}</p>
+              {win.project && (
+                <a href={win.project} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-2`}>
+                  Project
+                  <ArrowUpRightIcon className="h-3.5 w-3.5 text-brand" />
+                </a>
+              )}
             </div>
           </li>
         ))}

@@ -106,6 +106,16 @@ export const experiences: Experience[] = [
   },
 ];
 
+export const education = {
+  degree: "B.Tech",
+  school: "IIIT Naya Raipur",
+  website: "https://www.iiitnr.ac.in",
+  location: "Naya Raipur, Chhattisgarh",
+  status: "Final-year student",
+  graduation: "Graduating May 2027",
+  cgpa: "8.2 / 10",
+};
+
 export type ProjectCategory = "Systems" | "AI" | "Full Stack" | "Mobile";
 
 export type TerminalLine = {
@@ -368,7 +378,14 @@ export const skillCategories = [
   },
 ];
 
-export const hackathonWins = [
+type HackathonWin = {
+  prize: string;
+  event: string;
+  // The winning project itself (write-up, repo or demo).
+  project?: string;
+};
+
+export const hackathonWins: HackathonWin[] = [
   { prize: "Winner (top 5 of 2,111)", event: "AWS Agents, Your Rules: Bedrock Managed Agents Build · Dec 2026" },
   { prize: "Winner (top 5 of 458)", event: "AWS Let the Agent Review You · Nov 2026" },
   { prize: "Winner (top 5 of 1,522)", event: "AWS Student Builder Challenge: Build Your Tech Superpower · Nov 2026" },

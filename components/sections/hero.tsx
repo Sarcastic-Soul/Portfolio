@@ -23,7 +23,7 @@ export function Hero() {
             Backend and full-stack developer.
           </p>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            B.Tech student at IIIT Naya Raipur. I build backend systems and full-stack apps, from
+            Final-year B.Tech student at IIIT Naya Raipur, graduating May 2027. I build backend systems and full-stack apps, from
             APIs and databases to AI agents and the cloud setup they run on. I care about code that
             stays fast and reliable under real load, and most of my work is in Java, TypeScript and
             Python.
