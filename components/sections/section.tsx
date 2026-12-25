@@ -33,7 +33,7 @@ export const textLink =
 
 export function TechLine({ items }: { items: string[] }) {
   return (
-    <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+    <p className="text-[13px] leading-relaxed text-muted-foreground">
       {items.join(" · ")}
     </p>
   );

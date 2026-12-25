@@ -23,7 +23,7 @@ export function GET() {
   const lines = [
     `# ${NAME}`,
     "",
-    `> ${HEADLINE.replace(" and ", " & ")}. ${education.degree} student at ${education.school}, ${LOCATION}. Open to full-time software engineering roles.`,
+    `> ${HEADLINE.replace(" and ", " & ")}. ${education.degree} student at ${education.school}. Based in ${LOCATION}. Open to full-time software engineering roles.`,
     "",
     `Website: ${SITE_URL}`,
     `Email: ${EMAIL}`,

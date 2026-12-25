@@ -17,11 +17,11 @@ export function Education() {
               {education.school}
             </a>
           </h3>
-          <p className="font-mono text-xs text-muted-foreground">{education.graduation}</p>
+          <p className="text-sm tabular-nums text-muted-foreground">{education.graduation}</p>
         </div>
         <p className="text-sm text-muted-foreground">{education.location}</p>
         <p className="flex items-baseline gap-2.5 text-foreground/90">
-          <span className="font-mono text-lg font-semibold text-brand">{education.cgpa}</span>
+          <span className="text-lg font-semibold tabular-nums text-brand">{education.cgpa}</span>
           CGPA · {education.status}
         </p>
       </div>

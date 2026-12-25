@@ -6,7 +6,9 @@ import { ArrowUpIcon } from "@phosphor-icons/react/ssr";
 const RADIUS = 20;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-// Back-to-top button. The ring around it fills as the page is read.
+// Back-to-top button. The ring around it fills as the page is read. Not shown
+// on phones, where it would sit on top of the text; the name in the header goes
+// to the top there.
 export function ScrollToTop() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -44,7 +46,7 @@ export function ScrollToTop() {
       onClick={toTop}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-background text-foreground transition-opacity duration-200 hover:text-brand sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-5 right-5 z-40 hidden h-12 w-12 place-items-center rounded-full bg-background text-foreground transition-opacity duration-200 hover:text-brand sm:bottom-8 sm:right-8 sm:grid ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

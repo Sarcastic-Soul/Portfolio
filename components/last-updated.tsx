@@ -1,5 +1,3 @@
-import { GitCommitIcon as GitCommit } from "@phosphor-icons/react/ssr";
-
 const lastUpdated = process.env.NEXT_PUBLIC_LAST_UPDATED;
 
 // Fixed to UTC so the server-rendered text and the browser always agree.
@@ -16,11 +14,8 @@ export function LastUpdated() {
   if (!lastUpdated) return null;
 
   return (
-    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-      <GitCommit className="h-3.5 w-3.5 text-term-ok shrink-0" />
-      <span>
-        updated <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
-      </span>
-    </div>
+    <p className="text-xs text-muted-foreground">
+      Updated <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
+    </p>
   );
 }

@@ -5,12 +5,12 @@ import { Section, textLink } from "@/components/sections/section";
 export function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="max-w-xl text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+      <p className="max-w-xl text-balance text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
         Hiring for a software engineering role? I would like to hear about it.
       </p>
       <a
         href={`mailto:${EMAIL}`}
-        className="mt-6 inline-block font-mono text-lg text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
+        className="mt-6 inline-block break-all text-lg text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
       >
         {EMAIL}
       </a>

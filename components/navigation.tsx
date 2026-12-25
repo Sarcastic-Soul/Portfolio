@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { NavLinks } from "@/components/nav-links";
-import { RESUME_LINK } from "@/lib/data";
+import { NAME, RESUME_LINK } from "@/lib/data";
 
 export function Navigation() {
   return (
@@ -10,8 +10,8 @@ export function Navigation() {
         aria-label="Main"
         className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6"
       >
-        <a href="#top" className="font-mono text-sm font-medium text-foreground">
-          <span className="text-brand">~/</span>anish-kumar
+        <a href="#top" className="inline-flex h-11 items-center whitespace-nowrap font-semibold text-foreground">
+          {NAME}
         </a>
 
         <div className="flex items-center gap-1 sm:gap-5">

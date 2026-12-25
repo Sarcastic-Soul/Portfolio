@@ -46,7 +46,7 @@ export function NavLinks({ variant = "inline" }: { variant?: "inline" | "bar" })
     <ul
       className={
         variant === "bar"
-          ? "mx-auto flex h-10 max-w-5xl items-stretch justify-between gap-2.5 overflow-x-auto text-xs whitespace-nowrap border-t border-border/70 px-4 sm:px-6 lg:hidden"
+          ? "mx-auto flex h-[45px] max-w-5xl items-stretch justify-between gap-1.5 overflow-x-auto text-[13px] tracking-tight whitespace-nowrap border-t border-border/70 px-3 sm:px-6 sm:text-sm sm:tracking-normal lg:hidden"
           : "hidden h-14 items-stretch gap-5 text-sm lg:flex"
       }
     >

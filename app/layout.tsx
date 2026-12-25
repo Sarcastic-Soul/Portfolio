@@ -1,7 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navigation } from "@/components/navigation";
@@ -17,8 +16,6 @@ import {
   education,
   internshipNames,
 } from "@/lib/data";
-
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const title = `${NAME} | ${JOB_TITLE}`;
 const numberWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -82,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${GeistSans.variable} ${jetbrainsMono.variable}`}
+      className={GeistSans.variable}
       suppressHydrationWarning
     >
       <body className="font-sans">
