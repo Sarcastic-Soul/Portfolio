@@ -1,4 +1,4 @@
-import type { ProjectPreview as Preview, TerminalLine } from "@/lib/data";
+import type { ProjectPreview as Preview } from "@/lib/data";
 import { sizeOf } from "@/lib/image-sizes";
 
 function WindowBar({ label }: { label: string }) {
@@ -21,7 +21,7 @@ export function smallSrc(src: string) {
   return src.replace(/\.webp$/, "-sm.webp");
 }
 
-function Shot({
+export function Shot({
   src,
   alt,
   width,
@@ -53,41 +53,18 @@ function Shot({
   );
 }
 
-const lineTone: Record<NonNullable<TerminalLine["kind"]>, string> = {
-  cmd: "text-foreground",
-  out: "text-muted-foreground",
-  ok: "text-term-ok",
-  dim: "text-term-dim italic",
-};
-
-function Terminal({ title, lines, compact }: { title: string; lines: TerminalLine[]; compact?: boolean }) {
-  return (
-    <div className="flex h-full flex-col">
-      <WindowBar label={title} />
-      <pre
-        className={`flex-1 overflow-x-auto bg-surface font-mono leading-relaxed ${
-          compact ? "p-3.5 text-[11px]" : "p-5 text-xs sm:text-[13px]"
-        }`}
-      >
-        {lines.map((line, i) => (
-          <div key={i} className={lineTone[line.kind ?? "out"]}>
-            {line.kind === "cmd" && <span className="select-none text-brand">$ </span>}
-            {line.text}
-          </div>
-        ))}
-      </pre>
-    </div>
-  );
-}
-
 export function ProjectPreview({ preview, compact = false }: { preview: Preview; compact?: boolean }) {
   const frame = "overflow-hidden rounded-md border border-border bg-surface";
 
-  if (preview.kind === "terminal") {
+  if (preview.kind === "card") {
     return (
-      <div className={`${frame} ${compact ? "aspect-[4/3]" : "aspect-video lg:aspect-[16/10]"}`}>
-        <Terminal title={preview.title} lines={preview.lines} compact={compact} />
-      </div>
+      <Shot
+        src={preview.src}
+        alt={preview.alt}
+        width={1200}
+        sizes="(min-width: 1024px) 448px, 100vw"
+        className="rounded-md"
+      />
     );
   }
 

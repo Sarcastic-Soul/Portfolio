@@ -62,21 +62,17 @@ export const education = {
   location: profile.education.location,
   status: profile.education.status,
   graduation: `Graduating ${profile.education.graduation}`,
+  graduationDate: profile.education.graduation,
   cgpa: `${profile.education.cgpa} / 10`,
 };
 
 export type ProjectCategory = "Systems" | "AI" | "Full Stack" | "Mobile";
 
-export type TerminalLine = {
-  // cmd: typed at the prompt, out: plain output, ok: success, dim: comment
-  kind?: "cmd" | "out" | "ok" | "dim";
-  text: string;
-};
-
 export type ProjectPreview =
+  // A finished cover image that already carries its own frame.
+  | { kind: "card"; src: string; alt: string }
   | { kind: "browser"; src: string; url: string; alt: string }
-  | { kind: "phone"; srcs: { src: string; alt: string }[] }
-  | { kind: "terminal"; title: string; lines: TerminalLine[] };
+  | { kind: "phone"; srcs: { src: string; alt: string }[] };
 
 export type Project = {
   slug: string;
@@ -131,6 +127,8 @@ type HackathonWin = {
 export const hackathonWins: HackathonWin[] = profile.wins.map((w) => ({
   prize: w.prize,
   event: `${w.event} · ${w.date}`,
+  // Optional in the profile, and no win has one yet.
+  project: (w as { project?: string }).project,
 }));
 
 export const codingProfiles = [

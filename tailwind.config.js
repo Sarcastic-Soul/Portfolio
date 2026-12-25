@@ -52,10 +52,6 @@ module.exports = {
         },
         brand: "hsl(var(--brand) / <alpha-value>)",
         surface: "hsl(var(--surface) / <alpha-value>)",
-        term: {
-          ok: "hsl(var(--term-ok) / <alpha-value>)",
-          dim: "hsl(var(--term-dim) / <alpha-value>)",
-        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -64,7 +60,6 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
     },
   },

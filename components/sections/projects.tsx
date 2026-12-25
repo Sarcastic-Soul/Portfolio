@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import { projects, type Project } from "@/lib/data";
-import { ProjectPreview, smallSrc } from "@/components/project-preview";
+import { ProjectPreview, Shot, smallSrc } from "@/components/project-preview";
 import { sizeOf } from "@/lib/image-sizes";
 import { Section, TechLine, textLink } from "@/components/sections/section";
 
@@ -35,11 +35,11 @@ function ProjectLinks({ project }: { project: Project }) {
 
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <article id={project.slug} className="grid scroll-mt-20 gap-6 lg:grid-cols-[1fr_28rem] lg:gap-10">
+    <article id={project.slug} className="grid scroll-mt-28 gap-6 lg:scroll-mt-20 lg:grid-cols-[1fr_28rem] lg:gap-10">
       <div className="space-y-3">
         <h3 className="text-xl font-semibold text-foreground sm:text-2xl">
           {project.title}
-          <span className="ml-3 font-mono text-xs font-normal text-muted-foreground">
+          <span className="ml-3 text-sm font-normal tabular-nums text-muted-foreground">
             {project.category} · {project.year}
           </span>
         </h3>
@@ -55,20 +55,31 @@ function FeaturedProject({ project }: { project: Project }) {
         <TechLine items={project.technologies} />
         <ProjectLinks project={project} />
       </div>
-      <div className="lg:pt-1">
+      <div className="max-w-xl lg:max-w-none lg:pt-1">
         <ProjectPreview preview={project.preview} compact />
       </div>
     </article>
   );
 }
 
-// Small screenshot for the shorter list. Terminal previews are too dense to
-// read at this size, so those projects go without one.
+// Small picture for the shorter list.
 function Thumb({ project }: { project: Project }) {
   const { preview } = project;
-  const shot =
-    preview.kind === "browser" ? preview : preview.kind === "phone" ? preview.srcs[0] : null;
-  if (!shot) return null;
+  const frame = "w-full shrink-0 self-start rounded-md sm:w-64";
+
+  if (preview.kind === "card") {
+    return (
+      <Shot
+        src={preview.src}
+        alt={preview.alt}
+        width={1200}
+        sizes="(min-width: 640px) 256px, 100vw"
+        className={frame}
+      />
+    );
+  }
+
+  const shot = preview.kind === "browser" ? preview : preview.srcs[0];
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -77,7 +88,7 @@ function Thumb({ project }: { project: Project }) {
       alt={shot.alt}
       loading="lazy"
       decoding="async"
-      className="h-auto w-full shrink-0 rounded-md border border-border sm:w-44"
+      className={`${frame} h-auto border border-border`}
     />
   );
 }
@@ -102,9 +113,9 @@ export function Projects() {
               <li
                 key={project.slug}
                 id={project.slug}
-                className="flex scroll-mt-20 flex-col-reverse gap-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+                className="flex scroll-mt-28 flex-col-reverse lg:scroll-mt-20 gap-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               >
-                <div className="max-w-3xl space-y-2">
+                <div className="min-w-0 max-w-3xl space-y-2">
                   <p className="text-foreground">
                     <span className="font-semibold">{project.title}</span>
                     <span className="text-muted-foreground"> · {project.tagline}</span>

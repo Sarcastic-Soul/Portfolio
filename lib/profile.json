@@ -220,10 +220,9 @@
         "Docker"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/radish-dashboard.webp",
-        "url": "localhost:6380 / radish dashboard",
-        "alt": "Radish web dashboard listing the keys stored on a running server"
+        "kind": "card",
+        "src": "/previews/radish-card.webp",
+        "alt": "Radish, a Redis-compatible server in Java, answering redis-cli commands"
       }
     },
     {
@@ -254,10 +253,9 @@
         "MCP"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/codemon-session.webp",
-        "url": "codemon / terminal",
-        "alt": "Codemon in the terminal showing a diff of server.py and asking permission before running a bash command"
+        "kind": "card",
+        "src": "/previews/codemon-card.webp",
+        "alt": "Codemon showing a code diff for cart.ts in the terminal"
       }
     },
     {
@@ -287,10 +285,9 @@
         "K6"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/url-shortener-grafana.webp",
-        "url": "grafana / JVM (Micrometer)",
-        "alt": "Grafana dashboard showing JVM memory and HTTP latency for the URL shortener backend"
+        "kind": "card",
+        "src": "/previews/url-shortener-card.webp",
+        "alt": "TrimURL's list of short links with their click counts"
       }
     },
     {
@@ -323,21 +320,9 @@
         "SQLite"
       ],
       "preview": {
-        "kind": "phone",
-        "srcs": [
-          {
-            "src": "/previews/cropdoc-diagnosis.webp",
-            "alt": "CropDoc diagnosis: tomato mosaic virus at 99% confidence"
-          },
-          {
-            "src": "/previews/cropdoc-home.webp",
-            "alt": "CropDoc home screen with camera, upload and batch scan buttons"
-          },
-          {
-            "src": "/previews/cropdoc-ask.webp",
-            "alt": "CropDoc offline assistant answering a question"
-          }
-        ]
+        "kind": "card",
+        "src": "/previews/cropdoc-card.webp",
+        "alt": "CropDoc on a phone diagnosing tomato mosaic virus from a leaf photo"
       }
     },
     {
@@ -365,10 +350,9 @@
         "Razorpay"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/brutshop.webp",
-        "url": "brutshop / products",
-        "alt": "BrutShop product grid in a neo-brutalist style"
+        "kind": "card",
+        "src": "/previews/brutshop-card.webp",
+        "alt": "BrutShop product grid with earphones and a T-shirt"
       }
     },
     {
@@ -394,10 +378,9 @@
         "IndexedDB"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/chatapp.webp",
-        "url": "chatapp-e2e.vercel.app",
-        "alt": "ChatApp group chat with an image message and reactions"
+        "kind": "card",
+        "src": "/previews/chatapp-card.webp",
+        "alt": "ChatApp group chat with a shared photo"
       }
     },
     {
@@ -418,10 +401,9 @@
         "Gemini AI"
       ],
       "preview": {
-        "kind": "browser",
-        "src": "/previews/syllabai.webp",
-        "url": "syllabai-edu.vercel.app",
-        "alt": "SyllabAI dashboard with course progress cards"
+        "kind": "card",
+        "src": "/previews/syllabai-card.webp",
+        "alt": "A SyllabAI quiz question with the correct answer marked"
       }
     }
   ],

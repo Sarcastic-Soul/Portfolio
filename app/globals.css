@@ -46,10 +46,7 @@
 
         /* faded orange: #af3a03 - the one accent */
         --brand: 19 97% 33%;
-        /* faded green / yellow: terminal output only */
-        --term-ok: 59 79% 22%;
-        --term-dim: 26 9% 36%;
-        /* bg0_h: #f9f5d7, used for terminal and frame surfaces */
+        /* bg0_h: #f9f5d7, used for frame surfaces */
         --surface: 51 74% 91%;
 
         --radius: 0.375rem;
@@ -98,9 +95,6 @@
 
         /* bright orange: #fe8019 */
         --brand: 27 99% 55%;
-        /* bright green: #b8bb26 */
-        --term-ok: 61 66% 44%;
-        --term-dim: 30 14% 63%;
         /* bg0_h: #1d2021 */
         --surface: 195 6% 12%;
     }
