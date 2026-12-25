@@ -1,5 +1,6 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { experiences } from "@/lib/data";
-import { Section, TechLine } from "@/components/sections/section";
+import { Section, TechLine, textLink } from "@/components/sections/section";
 
 type Entry = {
   key: string;
@@ -11,7 +12,6 @@ type Entry = {
   bullets: string[];
   tech: string[];
   certificate?: string;
-  image?: string;
 };
 
 const entries: Entry[] = [
@@ -25,7 +25,6 @@ const entries: Entry[] = [
     bullets: exp.bullets,
     tech: exp.tech,
     certificate: exp.certificate,
-    image: exp.certificateImage,
   })),
 ];
 
@@ -33,7 +32,7 @@ export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <ol className="space-y-12">
-        {entries.map((entry) => (
+        {entries.map((entry, index) => (
           <li key={entry.key} className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-lg font-semibold text-foreground sm:text-xl">
@@ -51,34 +50,21 @@ export function Experience() {
                   entry.org
                 )}
               </h3>
-              <p className="font-mono text-xs text-muted-foreground">{entry.period}</p>
+              <p className="text-sm tabular-nums text-muted-foreground">{entry.period}</p>
             </div>
             <p className="text-sm text-muted-foreground">{entry.location}</p>
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-              <div className={`min-w-0 flex-1 space-y-3 ${entry.image ? "max-w-3xl" : "max-w-4xl"}`}>
-                <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-foreground/90 marker:text-brand">
-                  {entry.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-                <TechLine items={entry.tech} />
-              </div>
-              {entry.image && entry.certificate && (
-                <a
-                  href={entry.certificate}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-40 shrink-0 overflow-hidden rounded-md border border-border transition-colors hover:border-brand"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={entry.image}
-                    alt={`${entry.org} internship completion certificate`}
-                    loading="lazy"
-                    width={480}
-                    height={340}
-                    className="h-auto w-full"
-                  />
+            <div className="max-w-4xl space-y-3">
+              <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-foreground/90 marker:text-brand">
+                {entry.bullets.slice(0, index < entries.length - 2 ? 2 : 1).map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+              <TechLine items={entry.tech} />
+              {entry.certificate && (
+                <a href={entry.certificate} target="_blank" rel="noopener noreferrer" className={textLink}>
+                  Certificate
+                  <span className="sr-only"> for the {entry.org} internship</span>
+                  <ArrowUpRightIcon className="h-3.5 w-3.5 text-brand" />
                 </a>
               )}
             </div>

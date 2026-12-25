@@ -18,34 +18,27 @@ const highlights = [
     label: `internships, at ${new Intl.ListFormat("en-GB").format(internshipNames)}`,
   },
   ...achievements
-    .filter((a) => a.title.startsWith("DSA"))
-    .map((a) => ({ value: a.metric, label: "DSA problems solved on LeetCode and Codeforces" })),
+    .filter((a) => /problems solved/i.test(a.title))
+    .map((a) => ({ value: a.metric, label: "coding problems solved on LeetCode and Codeforces" })),
 ];
 
-// "Final-year student" -> "Final-year B.Tech student at ..., graduating May 2027."
+// "Final-year student" -> "Final-year B.Tech student at ..."
 const student = education.status.replace("student", `${education.degree} student`);
-const intro = `${student} at ${education.school}, ${education.graduation.replace(/^G/, "g")}.`;
+const intro = `${student} at ${education.school}. I build backend systems, full-stack apps and AI agents, mostly in Java, TypeScript and Python.`;
 
 export function Hero() {
   return (
-    <section id="top" aria-label="Introduction" className="pb-14 pt-12 sm:pb-20 sm:pt-20">
-      <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
-        <div className="max-w-2xl space-y-5">
-          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPinIcon className="h-4 w-4 text-brand" />
-            {LOCATION} · open to full-time roles
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
+    <section id="top" aria-label="Introduction" className="pb-14 pt-7 sm:pb-20 sm:pt-20">
+      {/* On phones the avatar sits beside the name, which keeps the numbers
+          below on the first screen. */}
+      <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 sm:items-start sm:gap-x-8">
+        <div className="space-y-3 sm:space-y-4">
+          <h1 className="text-[2rem] font-semibold tracking-tight text-foreground min-[380px]:text-4xl sm:text-6xl">
             {NAME}
           </h1>
-          <p className="text-xl text-foreground sm:text-2xl">
-            {HEADLINE}.
-          </p>
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {intro} I build backend systems and full-stack apps, from
-            APIs and databases to AI agents and the cloud setup they run on. I care about code that
-            stays fast and reliable under real load, and most of my work is in Java, TypeScript and
-            Python.
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <MapPinIcon className="h-4 w-4 text-brand" />
+            {LOCATION}
           </p>
         </div>
 
@@ -55,16 +48,24 @@ export function Hero() {
         <img
           src="/avatar-256.webp"
           srcSet="/avatar-256.webp 256w, /avatar-512.webp 512w"
-          sizes="(min-width: 640px) 160px, 112px"
+          sizes="(min-width: 640px) 160px, 80px"
           width={160}
           height={160}
           alt={`Portrait of ${NAME}`}
           fetchPriority="high"
-          className="h-28 w-28 shrink-0 rounded-full border border-border object-cover sm:h-40 sm:w-40"
+          className="h-20 w-20 shrink-0 rounded-full border border-border object-cover sm:row-span-2 sm:h-40 sm:w-40"
         />
+
+        <div className="col-span-2 max-w-2xl space-y-3 sm:col-span-1 sm:space-y-5">
+          <p className="text-xl text-foreground sm:text-2xl">{HEADLINE}.</p>
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{intro}</p>
+          <p className="border-l-2 border-brand pl-3 font-medium text-foreground">
+            Open to full-time roles from {education.graduationDate}
+          </p>
+        </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-2.5">
+      <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8">
         <a
           href={RESUME_LINK}
           target="_blank"
@@ -88,10 +89,10 @@ export function Hero() {
         ))}
       </div>
 
-      <ul className="mt-12 grid gap-6 border-t border-border/70 pt-8 sm:grid-cols-3">
+      <ul className="mt-7 grid gap-3 border-t border-border/70 pt-5 sm:mt-12 sm:grid-cols-3 sm:gap-6 sm:pt-8">
         {highlights.map((item) => (
-          <li key={item.label} className="space-y-1">
-            <p className="font-mono text-3xl font-semibold text-brand">{item.value}</p>
+          <li key={item.label} className="grid grid-cols-[4.5rem_1fr] items-center gap-3 sm:block sm:space-y-1">
+            <p className="text-3xl font-semibold tabular-nums text-brand">{item.value}</p>
             <p className="text-sm leading-snug text-muted-foreground">{item.label}</p>
           </li>
         ))}
