@@ -1,5 +1,5 @@
 {
-  "version": "b9ea8a4af746",
+  "version": "15e5ee4ef400",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -12,7 +12,7 @@
     "leetcode": "https://leetcode.com/u/Anish_Kumar_/",
     "codeforces": "https://codeforces.com/profile/Sarcastic-Soul"
   },
-  "resume_link": "https://drive.google.com/file/d/1C5Lt3JL2GDQHJha5d4Pp3h1uKCnQkfv2/view",
+  "resume_link": "https://anish-k.vercel.app/resume.pdf",
   "skills": {
     "Languages": [
       "Java",
