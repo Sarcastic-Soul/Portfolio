@@ -8,24 +8,33 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { ogImage } from "@/lib/og-image";
-import { SITE_URL } from "@/lib/data";
+import {
+  FIRST_NAME,
+  JOB_TITLE,
+  LAST_NAME,
+  NAME,
+  SITE_URL,
+  education,
+  internshipNames,
+} from "@/lib/data";
 
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
-const title = "Anish Kumar | Backend & Full-Stack Developer";
-const description =
-  "Anish Kumar, B.Tech student at IIIT Naya Raipur and backend & full-stack developer. Five internships (MayaCardio, Avyukt Labs, Disco, Samsung PRISM, Aparsoft), a Redis-compatible server in Java, a Kubernetes-scaled URL shortener and a terminal coding agent.";
+const title = `${NAME} | ${JOB_TITLE}`;
+const numberWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const internshipCount = numberWords[internshipNames.length] ?? internshipNames.length;
+const description = `${NAME}, ${education.degree} student at ${education.school} and ${JOB_TITLE.toLowerCase()}. ${internshipCount} internships (${internshipNames.join(", ")}), a Redis-compatible server in Java, a Kubernetes-scaled URL shortener and a terminal coding agent.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
   keywords: [
-    "Anish Kumar",
+    NAME,
     "Backend Developer",
     "Full Stack Developer",
     "Software Engineer",
-    "IIIT Naya Raipur",
+    education.school,
     "Java",
     "Spring Boot",
     "Next.js",
@@ -33,8 +42,8 @@ export const metadata: Metadata = {
     "TypeScript",
     "Python",
   ],
-  authors: [{ name: "Anish Kumar", url: SITE_URL }],
-  creator: "Anish Kumar",
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   icons: {
@@ -50,9 +59,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title,
     description,
-    siteName: "Anish Kumar",
-    firstName: "Anish",
-    lastName: "Kumar",
+    siteName: NAME,
+    firstName: FIRST_NAME,
+    lastName: LAST_NAME,
     images: [ogImage],
   },
   twitter: {

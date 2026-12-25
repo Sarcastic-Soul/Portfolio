@@ -5,7 +5,19 @@ import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 import { Achievements } from "@/components/sections/achievements";
 import { Contact } from "@/components/sections/contact";
-import { EMAIL, SITE_URL, experiences, hackathonWins, projects, skillCategories, socialLinks } from "@/lib/data";
+import {
+  CITY,
+  EMAIL,
+  JOB_TITLE,
+  NAME,
+  SITE_URL,
+  education,
+  experiences,
+  hackathonWins,
+  projects,
+  skillCategories,
+  socialLinks,
+} from "@/lib/data";
 
 // Structured data so search engines and LLM crawlers can read who this is
 // without parsing the layout.
@@ -15,13 +27,13 @@ const jsonLd = {
   url: SITE_URL,
   mainEntity: {
     "@type": "Person",
-    name: "Anish Kumar",
+    name: NAME,
     url: SITE_URL,
     image: `${SITE_URL}/avatar-512.webp`,
     email: `mailto:${EMAIL}`,
-    jobTitle: "Backend & Full-Stack Developer",
-    address: { "@type": "PostalAddress", addressLocality: "Raipur", addressCountry: "IN" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "IIIT Naya Raipur" },
+    jobTitle: JOB_TITLE,
+    address: { "@type": "PostalAddress", addressLocality: CITY, addressCountry: "IN" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
     sameAs: socialLinks.filter((l) => l.label !== "Email").map((l) => l.href),
     award: hackathonWins.map((w) => `${w.prize}, ${w.event}`),
     knowsAbout: skillCategories.flatMap((c) => c.skills),

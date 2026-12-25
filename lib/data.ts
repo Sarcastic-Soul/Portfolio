@@ -1,28 +1,29 @@
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/ssr";
 import { Github, Linkedin } from "@/components/icons";
+import profile from "@/lib/profile.json";
+import { navItems } from "@/lib/nav";
 
+// The facts come from lib/profile.json (see README). Edit them at the source,
+// not here.
 
-export const SITE_URL = "https://anish-k.vercel.app";
-export const EMAIL = "anishisbusy@gmail.com";
+export const SITE_URL = profile.links.portfolio;
+export const EMAIL = profile.email;
+export const NAME = profile.name;
+export const FIRST_NAME = profile.first_name;
+export const LAST_NAME = profile.last_name;
+export const HEADLINE = profile.headline;
+// "Backend and full-stack developer" -> "Backend & Full-Stack Developer"
+export const JOB_TITLE = HEADLINE.replace(" and ", " & ").replace(/(^|[\s-])\w/g, (c) => c.toUpperCase());
+export const LOCATION = profile.location;
+export const CITY = LOCATION.split(",")[0];
 
-export const navItems = [
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
-];
+export { navItems };
 
-export const RESUME_LINK = "https://drive.google.com/file/d/1C5Lt3JL2GDQHJha5d4Pp3h1uKCnQkfv2/view";
+export const RESUME_LINK = profile.resume_link;
 
 export const socialLinks = [
-  { icon: Github, href: "https://github.com/Sarcastic-Soul", label: "GitHub" },
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/in/anish-kumar-852397290/",
-    label: "LinkedIn",
-  },
+  { icon: Github, href: profile.links.github, label: "GitHub" },
+  { icon: Linkedin, href: profile.links.linkedin.replace(/\/?$/, "/"), label: "LinkedIn" },
   { icon: EnvelopeSimpleIcon, href: `mailto:${EMAIL}`, label: "Email" },
 ];
 
@@ -38,83 +39,30 @@ type Experience = {
   tech: string[];
 };
 
-export const experiences: Experience[] = [
-  {
-    company: "MayaCardio",
-    website: "https://mayacardio.io/",
-    role: "Software Systems Engineer Intern",
-    location: "Delhi (On-site)",
-    period: "November 2026 – Present",
-    bullets: [
-      "Building software for MayaCardio's bedside cardiac monitor and its connected cloud services, so it holds up in real clinical use.",
-      "Working across the path from sensor interfaces through device services and the application to the cloud: diagnostics, logging, tests, and fixing restart, connectivity and timing failures.",
-      "Improving the waveform display and integrating reviewed signal-processing and ML components into the device application, alongside device–cloud integration for a hospital pilot.",
-    ],
-    tech: ["Embedded Software", "Device–Cloud Integration", "Testing", "Diagnostics", "Signal Processing"],
-  },
-  {
-    company: "Avyukt Labs",
-    website: "https://www.avyuktlabs.in",
-    role: "Software Engineering Intern",
-    location: "Remote",
-    period: "July 2026 – October 2026",
-    bullets: [
-      "Built and owned the live classroom in Kalpla's React Native (Expo) app using WebRTC, mediasoup and Socket.IO: screen share, chat, polls and breakout rooms. Fixed Android media bugs.",
-      "Audited the Paintcart NestJS + Prisma API: moved pricing, stock and coupon checks server-side inside DB transactions, fixed auth issues, and added an LRU cache and Postgres indexes.",
-      "Cleared 1,920 ESLint errors and set up EAS OTA updates. 108 PRs merged.",
-    ],
-    tech: ["React Native", "Expo", "WebRTC", "mediasoup", "Socket.IO", "NestJS", "Prisma", "PostgreSQL"],
-  },
-  {
-    company: "Disco",
-    website: "https://discoverdisco.com",
-    role: "Software Engineering Intern",
-    location: "Remote",
-    period: "August 2026 – October 2026",
-    bullets: [
-      "Shipped a personalized recommendation ranker (LightGBM over Gemini place profiles and embeddings, no model call at serve time) that scored 68.2 vs 52.3 for the old ranker in blind grading.",
-      "Improved a Gemini tool-calling search assistant with parallel tool calls and context caching, and built 4 offline eval harnesses to measure changes.",
-      "Prerendered 660+ routes with Playwright. 145 PRs merged across React and Express.",
-    ],
-    tech: ["LightGBM", "Gemini API", "React", "Express", "Playwright"],
-  },
-  {
-    company: "Aparsoft Private Limited",
-    website: "https://aparacademy.com",
-    role: "Software Engineering Intern",
-    location: "Bangalore, Karnataka (Remote)",
-    period: "June 2026 – August 2026",
-    certificate: "https://drive.google.com/file/d/1mFYXIqGJotL_iXloaLr13juR-zpmkH85/view",
-    certificateImage: "/certs/aparsoft-internship.webp",
-    bullets: [
-      "12-week internship in full-stack and agentic AI work on an educational AI chatbot platform (Django REST Framework, Next.js, LangChain/LangGraph).",
-      "Found and fixed bugs in the Next.js frontend of a RAG system backed by PostgreSQL (pgvector) and Redis.",
-    ],
-    tech: ["Next.js", "Django REST", "LangChain", "PostgreSQL (pgvector)", "Redis"],
-  },
-  {
-    company: "Samsung PRISM R&D Institute",
-    role: "R&D Intern",
-    location: "Bangalore, Karnataka (Remote)",
-    period: "November 2025 – May 2026",
-    certificate: "https://drive.google.com/file/d/1K1s2R5DibTPhC9Yc4dGwsNVBW6LCKZhW/view",
-    certificateImage: "/certs/prism-internship.webp",
-    bullets: [
-      "Built Guide Weave, an AI tool that turns product manuals into step-by-step visual guides, using a multimodal RAG pipeline with ChromaDB to pull matching text and images from the manuals.",
-      "Ran the LLM locally so no data left the machine, and wrote benchmarks to raise retrieval accuracy and cut response time.",
-    ],
-    tech: ["Multimodal RAG", "ChromaDB", "Local LLM", "Python", "Benchmarking"],
-  },
-];
+export const experiences: Experience[] = profile.experience.map((e) => ({
+  company: e.company,
+  role: e.title,
+  location: e.location,
+  period: e.period,
+  website: e.website,
+  certificate: e.certificate,
+  certificateImage: e.certificate_image,
+  bullets: e.bullets,
+  tech: e.tech,
+}));
+
+export const internshipNames = profile.experience
+  .filter((e) => /intern/i.test(e.title))
+  .map((e) => e.short_name);
 
 export const education = {
-  degree: "B.Tech",
-  school: "IIIT Naya Raipur",
-  website: "https://www.iiitnr.ac.in",
-  location: "Naya Raipur, Chhattisgarh",
-  status: "Final-year student",
-  graduation: "Graduating May 2027",
-  cgpa: "8.2 / 10",
+  degree: profile.education.degree,
+  school: profile.education.school,
+  website: profile.education.website,
+  location: profile.education.location,
+  status: profile.education.status,
+  graduation: `Graduating ${profile.education.graduation}`,
+  cgpa: `${profile.education.cgpa} / 10`,
 };
 
 export type ProjectCategory = "Systems" | "AI" | "Full Stack" | "Mobile";
@@ -152,232 +100,26 @@ export type Project = {
   preview: ProjectPreview;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "radish",
-    title: "Radish",
-    category: "Systems",
-    year: "2026",
-    tagline: "A Redis-compatible server written from scratch in Java.",
-    description:
-      "Speaks RESP2 and RESP3, so redis-cli and normal Redis client libraries connect to it unchanged. A single Java NIO event loop serves every client, and a background thread handles AOF writes so the hot path never waits on disk.",
-    summary: "One Java NIO event loop serves every client, and redis-cli or any normal Redis client connects to it unchanged.",
-    highlights: [
-      "~175K GET/s and ~144K SET/s on redis-benchmark (50 clients, AOF on)",
-      "Leader–replica replication, AOF and RDB persistence, pub/sub, transactions",
-      "No third-party dependencies, only the JDK",
-    ],
-    technologies: ["Java", "Java NIO", "RESP Protocol", "TCP Sockets", "AOF Persistence", "Docker"],
-    github: "https://github.com/Sarcastic-Soul/Radish",
-    featured: true,
-    preview: {
-      kind: "browser",
-      src: `/previews/radish-dashboard.webp`,
-      url: "localhost:6380 / radish dashboard",
-      alt: "Radish web dashboard listing the keys stored on a running server",
-    },
-  },
-  {
-    slug: "codemon",
-    title: "Codemon",
-    category: "AI",
-    year: "2026",
-    tagline: "A coding agent that runs in your terminal.",
-    description:
-      "Bring your own API key from about 185 providers. Codemon streams answers, shows every file edit as a diff before it touches disk, and asks before running anything risky. It ships as one binary built with Bun, so there is no Node or npm to install.",
-    summary: "Bring your own API key from about 185 providers. It shows every file edit as a diff and asks before running anything risky.",
-    highlights: [
-      "Permission gate sorts every tool call into read, write, bash or network",
-      "Sessions saved in SQLite: resume one, or roll back all of its file changes",
-      "MCP servers, sub-agents, plan mode, and a headless mode for CI",
-    ],
-    technologies: ["TypeScript", "Bun", "Ink", "Vercel AI SDK", "SQLite", "MCP"],
-    github: "https://github.com/Sarcastic-Soul/codemon",
-    download: {
-      label: "Get the binary",
-      href: "https://github.com/Sarcastic-Soul/codemon/releases/latest",
-    },
-    featured: true,
-    preview: {
-      kind: "browser",
-      src: `/previews/codemon-session.webp`,
-      url: "codemon / terminal",
-      alt: "Codemon in the terminal showing a diff of server.py and asking permission before running a bash command",
-    },
-  },
-  {
-    slug: "url-shortener",
-    title: "TrimURL",
-    category: "Systems",
-    year: "2026",
-    tagline: "A link shortener built to keep serving under heavy load.",
-    description:
-      "A redirect reads Caffeine, then Valkey, then PostgreSQL, and pushes the click onto a Valkey stream, so no database write sits on the response path. A consumer group writes the clicks in batches. Runs on Kubernetes, with Helm charts for three environments.",
-    summary: "Redirects read through Caffeine, Valkey and PostgreSQL and log clicks to a stream, so no database write slows the response.",
-    highlights: [
-      "Autoscales from 3 to 15 backend pods",
-      "Load-tested with k6 up to 4,000 concurrent users",
-      "Prometheus, Grafana and Loki for metrics and logs",
-      "Rate limits per user, password-locked links, click limits, hashed-IP analytics",
-    ],
-    technologies: ["Spring Boot", "React", "PostgreSQL", "Valkey", "Kubernetes", "Helm", "Grafana", "K6"],
-    github: "https://github.com/Sarcastic-Soul/springboot-url-shortner",
-    featured: true,
-    preview: {
-      kind: "browser",
-      src: `/previews/url-shortener-grafana.webp`,
-      url: "grafana / JVM (Micrometer)",
-      alt: "Grafana dashboard showing JVM memory and HTTP latency for the URL shortener backend",
-    },
-  },
-  {
-    slug: "cropdoc",
-    title: "CropDoc",
-    category: "Mobile",
-    year: "2026",
-    tagline: "Point the phone at a leaf, get a diagnosis. No internet needed.",
-    description:
-      "An Android app for farmers working where there is no data connection. An on-device MobileNetV2 model names the disease, then the app suggests a targeted treatment and works out the dose, so farmers spray less and spray the right thing.",
-    summary: "An on-device model names the leaf disease, then the app suggests a treatment and works out the dose, with no internet needed.",
-    highlights: [
-      "38 conditions across 14 crops, fully offline",
-      "Offline AI assistant (SmolLM2 on llama.cpp) with voice in and out",
-      "11 languages, including Hindi, Bengali and Urdu",
-      "Built at NextStep Hacks 2026",
-    ],
-    technologies: ["React Native", "Expo", "TypeScript", "TensorFlow Lite", "llama.cpp", "SQLite"],
-    github: "https://github.com/Sarcastic-Soul/CropDoc",
-    download: {
-      label: "Download APK",
-      href: "https://github.com/Sarcastic-Soul/CropDoc/releases/latest",
-    },
-    video: "https://github.com/Sarcastic-Soul/CropDoc/releases/download/v1.0.0/CropDoc-demo.mp4",
-    featured: true,
-    preview: {
-      kind: "phone",
-      srcs: [
-        { src: `/previews/cropdoc-diagnosis.webp`, alt: "CropDoc diagnosis: tomato mosaic virus at 99% confidence" },
-        { src: `/previews/cropdoc-home.webp`, alt: "CropDoc home screen with camera, upload and batch scan buttons" },
-        { src: `/previews/cropdoc-ask.webp`, alt: "CropDoc offline assistant answering a question" },
-      ],
-    },
-  },
-  {
-    slug: "brutshop",
-    title: "BrutShop",
-    category: "Full Stack",
-    year: "2025",
-    tagline: "A neo-brutalist store with real payments.",
-    description:
-      "Full-stack shop with role-based access for buyers and admins, Razorpay checkout and live wishlist notifications. Shipped as one container with CI/CD to Docker Hub.",
-    highlights: [
-      "JWT auth with role-based access",
-      "Redis caching keeps responses under 200ms",
-      "Cloudinary for product media",
-    ],
-    technologies: ["Spring Boot", "React", "PostgreSQL", "Redis", "Cloudinary", "Docker", "Razorpay"],
-    github: "https://github.com/Sarcastic-Soul/E-commerce-Sprinboot",
-    demo: "https://springboot-ecommerce-latest-ctgu.onrender.com/",
-    demoNote: "Free-tier host, first load can take ~30s",
-    preview: {
-      kind: "browser",
-      src: `/previews/brutshop.webp`,
-      url: "brutshop / products",
-      alt: "BrutShop product grid in a neo-brutalist style",
-    },
-  },
-  {
-    slug: "chatapp",
-    title: "ChatApp",
-    category: "Full Stack",
-    year: "2025",
-    tagline: "Real-time chat with voice and video calls.",
-    description:
-      "Private and group chat over Socket.IO, with WebRTC calls, media sharing, reactions and Gemini smart replies. Messages are cached in IndexedDB, so a return visit loads from disk first.",
-    highlights: [
-      "AES-256 message encryption and profanity filtering",
-      "IndexedDB stale-while-revalidate cache: 45% faster loads",
-    ],
-    technologies: ["React", "Express.js", "MongoDB", "Socket.IO", "WebRTC", "Zustand", "IndexedDB"],
-    github: "https://github.com/Sarcastic-Soul/ChatApp",
-    demo: "https://chatapp-e2e.vercel.app/",
-    preview: {
-      kind: "browser",
-      src: `/previews/chatapp.webp`,
-      url: "chatapp-e2e.vercel.app",
-      alt: "ChatApp group chat with an image message and reactions",
-    },
-  },
-  {
-    slug: "syllabai",
-    title: "SyllabAI",
-    category: "AI",
-    year: "2025",
-    tagline: "Turns a topic or a PDF into a full course.",
-    description:
-      "Generates structured courses, quizzes, cheat sheets and flashcards with Gemini, using Next.js Server Actions and PostgreSQL. Tracks progress, streaks and accuracy per topic.",
-    highlights: [],
-    technologies: ["Next.js", "PostgreSQL (Neon)", "Drizzle ORM", "Clerk", "Gemini AI"],
-    github: "https://github.com/Sarcastic-Soul/SyllabAI",
-    demo: "https://syllabai-edu.vercel.app/",
-    preview: {
-      kind: "browser",
-      src: `/previews/syllabai.webp`,
-      url: "syllabai-edu.vercel.app",
-      alt: "SyllabAI dashboard with course progress cards",
-    },
-  },
-];
+export const projects: Project[] = profile.projects.map((p) => ({
+  slug: p.slug,
+  title: p.name,
+  category: p.category as ProjectCategory,
+  year: p.year,
+  tagline: p.tagline,
+  description: p.description,
+  summary: p.summary,
+  highlights: p.highlights,
+  technologies: p.technologies,
+  github: p.github,
+  demo: p.demo,
+  demoNote: p.demo_note,
+  download: p.download,
+  video: p.video,
+  featured: p.featured,
+  preview: p.preview as ProjectPreview,
+}));
 
-export const skillCategories = [
-  {
-    title: "Languages",
-    skills: ["Java", "TypeScript", "JavaScript", "Python", "SQL"],
-  },
-  {
-    title: "Backend",
-    skills: [
-      "Spring Boot",
-      "Spring Security",
-      "JPA/Hibernate",
-      "Node.js",
-      "Bun",
-      "Express.js",
-      "FastAPI",
-      "Django REST",
-    ],
-  },
-  {
-    title: "Frontend",
-    skills: ["React", "Next.js", "Tailwind CSS", "Zustand", "Socket.IO", "WebRTC"],
-  },
-  {
-    title: "AI",
-    skills: ["LangChain/LangGraph", "RAG", "pgvector", "ChromaDB", "MCP", "Vercel AI SDK"],
-  },
-  {
-    title: "Databases",
-    skills: ["PostgreSQL", "Redis", "MongoDB", "SQLite", "Drizzle ORM"],
-  },
-  {
-    title: "DevOps & Cloud",
-    skills: [
-      "Docker",
-      "Kubernetes",
-      "AWS",
-      "GCP",
-      "Terraform",
-      "Ansible",
-      "GitHub Actions",
-      "Nginx",
-      "Linux",
-    ],
-  },
-  {
-    title: "Testing & Observability",
-    skills: ["JUnit/Mockito", "Vitest", "k6", "Postman", "Prometheus", "Grafana", "Loki"],
-  },
-];
+export const skillCategories = Object.entries(profile.skills).map(([title, skills]) => ({ title, skills }));
 
 type HackathonWin = {
   prize: string;
@@ -386,19 +128,14 @@ type HackathonWin = {
   project?: string;
 };
 
-export const hackathonWins: HackathonWin[] = [
-  { prize: "Winner (top 5 of 2,111)", event: "AWS Agents, Your Rules: Bedrock Managed Agents Build · Dec 2026" },
-  { prize: "Winner (top 5 of 458)", event: "AWS Let the Agent Review You · Nov 2026" },
-  { prize: "Winner (top 5 of 1,522)", event: "AWS Student Builder Challenge: Build Your Tech Superpower · Nov 2026" },
-  { prize: "Winner, AI + Cybersecurity Track", event: "ForgeHacks · Oct 2026" },
-  { prize: "Best Use of Tiger Data", event: "Hacktoberfest Open-Source AI Challenge: Touch Grass (DEV) · Oct 2026" },
-  { prize: "Best Use of Backboard", event: "Hacktoberfest Open-Source AI Challenge: Side Hustle (DEV) · Oct 2026" },
-  { prize: "3rd Place", event: "E-Cell Hackathon · Feb 2025" },
-];
+export const hackathonWins: HackathonWin[] = profile.wins.map((w) => ({
+  prize: w.prize,
+  event: `${w.event} · ${w.date}`,
+}));
 
 export const codingProfiles = [
-  { label: "LeetCode", href: "https://leetcode.com/u/Anish_Kumar_/" },
-  { label: "Codeforces", href: "https://codeforces.com/profile/Sarcastic-Soul" },
+  { label: "LeetCode", href: profile.links.leetcode },
+  { label: "Codeforces", href: profile.links.codeforces },
 ];
 
 type Achievement = {
@@ -409,31 +146,21 @@ type Achievement = {
   links?: { label: string; href: string }[];
 };
 
-export const achievements: Achievement[] = [
-  {
-    metric: "600+",
-    title: "DSA problems solved",
-    description: "Across LeetCode and Codeforces, with a Codeforces peak rating above 1300.",
-    links: codingProfiles,
-  },
-  {
-    metric: "200+",
-    title: "Coding Club core member",
-    description: "Ran a 3-day coding fest with 13 events and over 200 active participants.",
-  },
-];
+export const achievements: Achievement[] = profile.achievements.map((a) => ({
+  metric: a.metric,
+  title: a.title,
+  description: a.description,
+  links: a.links.length ? a.links : undefined,
+}));
 
-export const certifications = [
-  {
-    title: "Oracle Data Platform 2025 Certified Foundations Associate",
-    issuer: "Oracle",
-    badgeImage: "/certs/oracle-badge.webp",
-    verifyUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=5C0E219F2193E91F3B5F545705B067F53C473829CE03CA826F8762A832A2410A",
-  },
-  {
-    title: "Postman API Fundamentals Student Expert",
-    issuer: "Postman, March 2025",
-    badgeImage: "/certs/postman-badge.webp",
-    verifyUrl: "https://badgecheck.io?url=https%3A%2F%2Fapi.badgr.io%2Fpublic%2Fassertions%2FLHO5EhdSTIaKZLaIcLUU9Q%3Fidentity__email%3Danishisbusy%2540gmail.com&identity__email=anishisbusy@gmail.com",
-  },
-];
+// Shown after the issuer's name; the profile does not carry issue dates.
+const certificationDates: Record<string, string> = {
+  "/certs/postman-badge.webp": "March 2025",
+};
+
+export const certifications = profile.certifications.map((c) => ({
+  title: c.title,
+  issuer: [c.issuer, certificationDates[c.badge]].filter(Boolean).join(", "),
+  badgeImage: c.badge,
+  verifyUrl: c.verify,
+}));

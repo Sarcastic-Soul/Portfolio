@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navItems } from "@/lib/data";
+import { navItems } from "@/lib/nav";
 
 // Highlights the link for the section currently in view. A section counts as
 // current once its top passes a third of the way down the screen.

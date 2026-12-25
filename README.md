@@ -43,6 +43,22 @@ A modern, high-performance developer portfolio built with **Next.js 16 (App Rout
 
 ---
 
+## 🗂️ Where the facts live
+
+Jobs, education, projects, skills, wins and links come from `lib/profile.json`.
+It is a copy of `public.json` from the `dist` branch of the private
+`Sarcastic-Soul/profile` repo, so change the facts there, not here.
+`lib/data.ts` only shapes that data for the site.
+
+Before each build, `scripts/fetch-profile.mjs` (run by `prebuild`) downloads the
+latest `public.json` and `resume.pdf` when `PROFILE_TOKEN` is set. Use a GitHub
+token that can only read the contents of that repo, and set it in the Vercel
+project's environment variables. Without it, or if the download fails, the build
+uses the committed copy. `public/resume.pdf` is not committed, and the resume
+buttons use the `resume_link` from the JSON.
+
+---
+
 ## 📁 Project Directory Structure
 
 ```text

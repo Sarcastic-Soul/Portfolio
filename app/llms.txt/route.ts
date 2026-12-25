@@ -1,5 +1,8 @@
 import {
   EMAIL,
+  HEADLINE,
+  LOCATION,
+  NAME,
   RESUME_LINK,
   SITE_URL,
   achievements,
@@ -18,9 +21,9 @@ export const dynamic = "force-static";
 // same data as the site so the two never drift apart.
 export function GET() {
   const lines = [
-    "# Anish Kumar",
+    `# ${NAME}`,
     "",
-    "> Backend & full-stack developer. B.Tech student at IIIT Naya Raipur, Raipur, India. Open to full-time software engineering roles.",
+    `> ${HEADLINE.replace(" and ", " & ")}. ${education.degree} student at ${education.school}, ${LOCATION}. Open to full-time software engineering roles.`,
     "",
     `Website: ${SITE_URL}`,
     `Email: ${EMAIL}`,

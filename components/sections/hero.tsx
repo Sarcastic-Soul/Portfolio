@@ -1,11 +1,30 @@
 import { ArrowUpRightIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
-import { hackathonWins, socialLinks, RESUME_LINK } from "@/lib/data";
+import {
+  HEADLINE,
+  LOCATION,
+  NAME,
+  RESUME_LINK,
+  achievements,
+  education,
+  hackathonWins,
+  internshipNames,
+  socialLinks,
+} from "@/lib/data";
 
 const highlights = [
   { value: String(hackathonWins.length), label: "hackathon wins, across AWS, Devpost, DEV and college hackathons" },
-  { value: "5", label: "internships, at MayaCardio, Avyukt Labs, Disco, Samsung PRISM and Aparsoft" },
-  { value: "600+", label: "DSA problems solved on LeetCode and Codeforces" },
+  {
+    value: String(internshipNames.length),
+    label: `internships, at ${new Intl.ListFormat("en-GB").format(internshipNames)}`,
+  },
+  ...achievements
+    .filter((a) => a.title.startsWith("DSA"))
+    .map((a) => ({ value: a.metric, label: "DSA problems solved on LeetCode and Codeforces" })),
 ];
+
+// "Final-year student" -> "Final-year B.Tech student at ..., graduating May 2027."
+const student = education.status.replace("student", `${education.degree} student`);
+const intro = `${student} at ${education.school}, ${education.graduation.replace(/^G/, "g")}.`;
 
 export function Hero() {
   return (
@@ -14,16 +33,16 @@ export function Hero() {
         <div className="max-w-2xl space-y-5">
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <MapPinIcon className="h-4 w-4 text-brand" />
-            Raipur, India · open to full-time roles
+            {LOCATION} · open to full-time roles
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
-            Anish Kumar
+            {NAME}
           </h1>
           <p className="text-xl text-foreground sm:text-2xl">
-            Backend and full-stack developer.
+            {HEADLINE}.
           </p>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Final-year B.Tech student at IIIT Naya Raipur, graduating May 2027. I build backend systems and full-stack apps, from
+            {intro} I build backend systems and full-stack apps, from
             APIs and databases to AI agents and the cloud setup they run on. I care about code that
             stays fast and reliable under real load, and most of my work is in Java, TypeScript and
             Python.
@@ -39,7 +58,7 @@ export function Hero() {
           sizes="(min-width: 640px) 160px, 112px"
           width={160}
           height={160}
-          alt="Portrait of Anish Kumar"
+          alt={`Portrait of ${NAME}`}
           fetchPriority="high"
           className="h-28 w-28 shrink-0 rounded-full border border-border object-cover sm:h-40 sm:w-40"
         />
