@@ -1,5 +1,5 @@
 {
-  "version": "7dca53f72d5c",
+  "version": "b9ea8a4af746",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -75,7 +75,7 @@
       "Loki"
     ]
   },
-  "location": "Raipur, India",
+  "location": "Delhi, India",
   "education": {
     "degree": "B.Tech",
     "school": "IIIT Naya Raipur",
@@ -197,6 +197,7 @@
   ],
   "projects": [
     {
+      "demo_note": "",
       "slug": "radish",
       "name": "Radish",
       "category": "Systems",
@@ -226,6 +227,7 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "codemon",
       "name": "Codemon",
       "category": "AI",
@@ -259,6 +261,7 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "url-shortener",
       "name": "TrimURL",
       "category": "Systems",
@@ -270,9 +273,9 @@
       "summary": "Redirects read through Caffeine, Valkey and PostgreSQL and log clicks to a stream, so no database write slows the response.",
       "highlights": [
         "Autoscales from 3 to 15 backend pods",
-        "Load-tested with k6 up to 4,000 concurrent users",
+        "Load-tested with k6 at 2,000 concurrent users with no errors",
         "Prometheus, Grafana and Loki for metrics and logs",
-        "Rate limits per user, password-locked links, click limits, hashed-IP analytics"
+        "Rate limits per user, password-locked links, click limits, click analytics"
       ],
       "technologies": [
         "Spring Boot",
@@ -291,6 +294,7 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "cropdoc",
       "name": "CropDoc",
       "category": "Mobile",
@@ -326,25 +330,25 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "brutshop",
       "name": "BrutShop",
       "category": "Full Stack",
       "year": "2025",
       "github": "https://github.com/Sarcastic-Soul/E-commerce-Sprinboot",
-      "demo": "https://springboot-ecommerce-latest-ctgu.onrender.com/",
-      "demo_note": "Free-tier host, first load can take ~30s",
+      "demo": "https://brutshop.vercel.app/",
       "tagline": "A neo-brutalist store with real payments.",
-      "description": "Full-stack shop with role-based access for buyers and admins, Razorpay checkout and live wishlist notifications. Shipped as one container with CI/CD to Docker Hub.",
+      "description": "Full-stack shop with role-based access for buyers and admins, Razorpay checkout and alerts when a wishlisted product is back in stock. Every push is tested in CI and deployed on Vercel.",
       "highlights": [
         "JWT auth with role-based access",
-        "Redis caching keeps responses under 200ms",
+        "Product pages served from an in-memory cache (Caffeine)",
         "Cloudinary for product media"
       ],
       "technologies": [
         "Spring Boot",
         "React",
         "PostgreSQL",
-        "Redis",
+        "Caffeine",
         "Cloudinary",
         "Docker",
         "Razorpay"
@@ -356,6 +360,7 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "chatapp",
       "name": "ChatApp",
       "category": "Full Stack",
@@ -363,7 +368,7 @@
       "github": "https://github.com/Sarcastic-Soul/ChatApp",
       "demo": "https://chatapp-e2e.vercel.app/",
       "tagline": "Real-time chat with voice and video calls.",
-      "description": "Private and group chat over Socket.IO, with WebRTC calls, media sharing, reactions and Gemini smart replies. Messages are cached in IndexedDB, so a return visit loads from disk first.",
+      "description": "Private and group chat over Socket.IO, with WebRTC calls, media sharing, reactions and AI reply drafts. Messages are cached in IndexedDB, so a return visit loads from disk first.",
       "highlights": [
         "End-to-end encryption (ECDH P-256, AES-GCM) for messages and media",
         "IndexedDB cache: chats open 75% faster on 3G"
@@ -384,6 +389,7 @@
       }
     },
     {
+      "demo_note": "",
       "slug": "syllabai",
       "name": "SyllabAI",
       "category": "AI",
