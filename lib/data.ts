@@ -1,10 +1,15 @@
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/ssr";
 import { Github, Linkedin } from "@/components/icons";
-import profile from "@/lib/profile.json";
 import { navItems } from "@/lib/nav";
+import type { Profile } from "@/lib/profile-type";
+import profileJson from "@/lib/profile.json";
 
 // The facts come from lib/profile.json (see README). Edit them at the source,
 // not here.
+
+// Typed by hand, not from the JSON: otherwise the build breaks when an optional
+// field, such as a demo link, disappears from the source.
+const profile = profileJson as unknown as Profile;
 
 export const SITE_URL = profile.links.portfolio;
 export const EMAIL = profile.email;
