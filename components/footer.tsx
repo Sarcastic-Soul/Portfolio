@@ -34,9 +34,6 @@ export function Footer() {
         <Ghats theme="light" className="block dark:hidden" />
         <Ghats theme="dark" className="hidden dark:block" />
       </div>
-      <p className="mx-auto max-w-5xl px-4 pb-6 pt-3 text-sm text-muted-foreground sm:px-6">
-        The ghats at Varanasi, where I&apos;m from.
-      </p>
     </footer>
   );
 }
