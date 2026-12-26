@@ -1,5 +1,5 @@
 {
-  "version": "15e5ee4ef400",
+  "version": "e4bb7e856fae",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -59,8 +59,6 @@
       "Kubernetes",
       "AWS",
       "GCP",
-      "Terraform",
-      "Ansible",
       "GitHub Actions",
       "Nginx",
       "Linux"
@@ -91,16 +89,18 @@
       "website": "https://mayacardio.io/",
       "title": "Software Systems Engineering Intern",
       "bullets": [
-        "Building software for MayaCardio's bedside cardiac monitor and its connected cloud services, so it holds up in real clinical use.",
-        "Working across the path from sensor interfaces through device services and the application to the cloud: diagnostics, logging, tests, and fixing restart, connectivity and timing failures.",
-        "Improving the waveform display and integrating reviewed signal-processing and ML components into the device application, alongside device–cloud integration for a hospital pilot."
+        "Designed the logging architecture for a bedside cardiac monitor: one standard across the firmware services, the app and the cloud, so a failure can be traced from end to end.",
+        "Working on the device-to-cloud data pipeline on AWS (Lambda, S3, DynamoDB, CloudWatch): recordings and logs still arrive after a network loss, and files are checked against the cloud copy before the device deletes them.",
+        "Building firmware features, testing and fixing bugs: moved a 324-test suite onto the new architecture, logged 29 defects and set up the GitHub Actions release build."
       ],
       "tech": [
-        "Embedded Software",
-        "Device–Cloud Integration",
-        "Testing",
-        "Diagnostics",
-        "Signal Processing"
+        "System Design",
+        "AWS Lambda",
+        "S3",
+        "DynamoDB",
+        "CloudWatch",
+        "GitHub Actions",
+        "Testing"
       ],
       "short_name": "MayaCardio",
       "location": "Delhi (On-site)",
