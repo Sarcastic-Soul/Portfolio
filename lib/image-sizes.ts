@@ -30,6 +30,8 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/previews/cropdoc-card.webp": { width: 1200, height: 900 },
   "/previews/radish-card-sm.webp": { width: 600, height: 450 },
   "/previews/radish-card.webp": { width: 1200, height: 900 },
+  "/previews/support-desk-card-sm.webp": { width: 600, height: 450 },
+  "/previews/support-desk-card.webp": { width: 1200, height: 900 },
   "/previews/syllabai-card-sm.webp": { width: 600, height: 450 },
   "/previews/syllabai-card.webp": { width: 1200, height: 900 },
   "/previews/url-shortener-card-sm.webp": { width: 600, height: 450 },

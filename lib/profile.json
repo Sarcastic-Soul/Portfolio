@@ -1,5 +1,5 @@
 {
-  "version": "e4bb7e856fae",
+  "version": "25df2eae3701",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -10,7 +10,8 @@
     "github": "https://github.com/Sarcastic-Soul",
     "linkedin": "https://www.linkedin.com/in/anish-kumar-852397290",
     "leetcode": "https://leetcode.com/u/Anish_Kumar_/",
-    "codeforces": "https://codeforces.com/profile/Sarcastic-Soul"
+    "codeforces": "https://codeforces.com/profile/Sarcastic-Soul",
+    "x": "https://x.com/Anish_Is_Busy"
   },
   "resume_link": "https://anish-k.vercel.app/resume.pdf",
   "skills": {
@@ -196,6 +197,37 @@
     }
   ],
   "projects": [
+    {
+      "demo_note": "",
+      "slug": "support-desk",
+      "name": "Agentic Support Desk",
+      "category": "AI",
+      "year": "2026",
+      "featured": true,
+      "github": "https://github.com/Sarcastic-Soul/agentic-customer-support-ticket-system",
+      "tagline": "AI agents that solve support tickets, and know when to call a person.",
+      "description": "A customer writes in on web chat, WhatsApp, email or a voice note. Specialist agents for orders, delivery and payments look up the real data and propose a fix, plain code decides what is allowed, and every reply is fact-checked before it is sent. When a person is needed, they get the full case and can hand it back to the AI.",
+      "summary": "Agents look up real order data and propose a fix, plain code decides what is allowed, and a person can take over and hand the ticket back.",
+      "highlights": [
+        "53 of 55 test tickets passed with real models, at about $0.0017 per ticket",
+        "Refunds above a set limit wait for a person to approve them",
+        "Help articles found by meaning and by keyword, then reranked"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "PostgreSQL (pgvector)",
+        "Redis",
+        "React",
+        "Docker"
+      ],
+      "preview": {
+        "kind": "card",
+        "src": "/previews/support-desk-card.webp",
+        "alt": "A support ticket in Agentic Support Desk with the steps the AI took"
+      }
+    },
     {
       "demo_note": "",
       "slug": "radish",
