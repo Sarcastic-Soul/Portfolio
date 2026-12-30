@@ -116,10 +116,11 @@ export function Projects() {
                 className="flex scroll-mt-28 flex-col-reverse lg:scroll-mt-20 gap-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               >
                 <div className="min-w-0 max-w-3xl space-y-2">
-                  <p className="text-foreground">
+                  <p className="text-pretty text-foreground">
                     <span className="font-semibold">{project.title}</span>
                     <span className="text-muted-foreground"> · {project.tagline}</span>
                   </p>
+                  <p className="text-pretty text-sm leading-relaxed text-foreground/90">{project.summary ?? project.description}</p>
                   <TechLine items={project.technologies} />
                   <ProjectLinks project={project} />
                 </div>

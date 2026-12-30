@@ -1,5 +1,5 @@
 {
-  "version": "25df2eae3701",
+  "version": "f167e36f0ded",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -298,7 +298,6 @@
       "name": "TrimURL",
       "category": "Systems",
       "year": "2026",
-      "featured": true,
       "github": "https://github.com/Sarcastic-Soul/springboot-url-shortner",
       "tagline": "A link shortener built to keep serving under heavy load.",
       "description": "A redirect reads Caffeine, then Valkey, then PostgreSQL, and pushes the click onto a Valkey stream, so no database write sits on the response path. A consumer group writes the clicks in batches. Runs on Kubernetes, with Helm charts for three environments.",
@@ -368,21 +367,25 @@
       "category": "Full Stack",
       "year": "2025",
       "github": "https://github.com/Sarcastic-Soul/E-commerce-Sprinboot",
-      "demo": "https://brutshop.vercel.app/",
-      "tagline": "A neo-brutalist store with real payments.",
-      "description": "Full-stack shop with role-based access for buyers and admins, Razorpay checkout and alerts when a wishlisted product is back in stock. Every push is tested in CI and deployed on Vercel.",
+      "demo": "https://d2nfstpowe3exw.cloudfront.net/",
+      "tagline": "A serverless order and payment system that never sells the same unit twice.",
+      "description": "The hard part of an online store, done properly on AWS. Stock is taken in one database step, a retried checkout returns the first order, and a payment still counts if the browser closes. Press one button in the live demo to watch 200 simulated buyers go after 10 units. Razorpay runs in test mode.",
+      "summary": "Runs on AWS Lambda and Aurora DSQL. In 3 load tests, 500 buyers went after 10 units, and exactly 10 orders went through each time.",
       "highlights": [
-        "JWT auth with role-based access",
-        "Product pages served from an in-memory cache (Caffeine)",
-        "Cloudinary for product media"
+        "500 buyers after 10 units on AWS, tested 3 times: 10 orders each time, none oversold",
+        "61 orders per second in a 40-second load test, with no failures",
+        "Spring Boot cold starts on Lambda cut from 20.4 s to 1.1 s (median of 40) with SnapStart",
+        "Signed payment webhooks go through an SQS queue, and late payments are refunded",
+        "Every push is tested, then deployed from GitHub Actions with no stored AWS keys"
       ],
       "technologies": [
         "Spring Boot",
         "React",
-        "PostgreSQL",
-        "Caffeine",
-        "Cloudinary",
-        "Docker",
+        "TypeScript",
+        "AWS Lambda",
+        "Aurora DSQL",
+        "SQS",
+        "CloudFront",
         "Razorpay"
       ],
       "preview": {
@@ -397,6 +400,7 @@
       "name": "ChatApp",
       "category": "Full Stack",
       "year": "2025",
+      "featured": true,
       "github": "https://github.com/Sarcastic-Soul/ChatApp",
       "demo": "https://chatapp-e2e.vercel.app/",
       "tagline": "Real-time chat with voice and video calls.",
@@ -430,6 +434,7 @@
       "demo": "https://syllabai-edu.vercel.app/",
       "tagline": "Turns a topic or a PDF into a full course.",
       "description": "Generates structured courses, quizzes, cheat sheets and flashcards with Gemini, using Next.js Server Actions and PostgreSQL. Tracks progress, streaks and accuracy per topic.",
+      "summary": "Gemini writes the lessons, quizzes and flashcards, and a study buddy answers questions from your own notes.",
       "highlights": [],
       "technologies": [
         "Next.js",

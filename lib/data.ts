@@ -87,7 +87,7 @@ export type Project = {
   tagline: string;
   // Full write-up, used in llms.txt and structured data.
   description: string;
-  // One sentence shown on the page for featured projects. Falls back to description.
+  // A line or two shown on the page. Falls back to description.
   summary?: string;
   // Strongest first: the page shows the first 3, llms.txt shows all.
   highlights: string[];
