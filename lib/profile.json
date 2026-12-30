@@ -1,5 +1,5 @@
 {
-  "version": "f167e36f0ded",
+  "version": "add92dff7b20",
   "name": "Anish Kumar",
   "first_name": "Anish",
   "last_name": "Kumar",
@@ -206,12 +206,12 @@
       "featured": true,
       "github": "https://github.com/Sarcastic-Soul/agentic-customer-support-ticket-system",
       "tagline": "AI agents that solve support tickets, and know when to call a person.",
-      "description": "A customer writes in on web chat, WhatsApp, email or a voice note. Specialist agents for orders, delivery and payments look up the real data and propose a fix, plain code decides what is allowed, and every reply is fact-checked before it is sent. When a person is needed, they get the full case and can hand it back to the AI.",
+      "description": "A customer writes in on web chat or sends a voice note. Specialist agents for orders, delivery and payments look up the real data and propose a fix, plain code decides what is allowed, and every reply is fact-checked before it is sent. When a person is needed, they get the full case and can hand it back to the AI.",
       "summary": "Agents look up real order data and propose a fix, plain code decides what is allowed, and a person can take over and hand the ticket back.",
       "highlights": [
-        "53 of 55 test tickets passed with real models, at about $0.0017 per ticket",
-        "Refunds above a set limit wait for a person to approve them",
-        "Help articles found by meaning and by keyword, then reranked"
+        "34 of 36 hidden test tickets passed on live models, with no made-up facts and no unsafe changes",
+        "A read-only MCP server lets apps like Claude Code look up a customer's orders, deliveries and payments",
+        "Refunds above a set limit wait for a person to approve them"
       ],
       "technologies": [
         "Python",
@@ -220,7 +220,8 @@
         "PostgreSQL (pgvector)",
         "Redis",
         "React",
-        "Docker"
+        "Docker",
+        "MCP"
       ],
       "preview": {
         "kind": "card",
